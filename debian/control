@@ -9,7 +9,7 @@ Build-Depends: debhelper (>= 13),
                python3-anyio,
                python3-hatch-fancy-pypi-readme,
                python3-hatchling,
-               python3-httpcore2 (>= 2.9.1),
+               python3-httpcore2 (>= 2.10.0),
                python3-idna,
                python3-truststore,
 Standards-Version: 4.6.2.0
@@ -21,7 +21,7 @@ Rules-Requires-Root: no
 Package: python3-httpx2
 Architecture: all
 Depends: python3-anyio (>= 4.9),
-         python3-httpcore2 (>= 2.9.1),
+         python3-httpcore2 (>= 2.10.0),
          python3-idna (>= 3.18),
          python3-truststore (>= 0.10),
          ${misc:Depends},
