@@ -1,3 +1,18 @@
+httpx2 (2.10.0-1~vitex1) unstable; urgency=medium
+
+  * New upstream release 2.10.0. Adds EventSource(max_event_size=...),
+    which python3-mcp 2.3.0 passes in its streamable-HTTP client
+    (mcp/client/streamable_http.py); with 2.9.1 every HTTP MCP connection
+    failed with "SSE stream ended without a response" (the TypeError
+    "unexpected keyword argument 'max_event_size'" is swallowed).
+  * pyproject.toml: keep the static version/dependencies patch (no
+    uv-dynamic-versioning in Debian), httpcore2==2.10.0, anyio>=4.9.
+  * Depend on python3-httpcore2 (>= 2.10.0).
+
+  * debian/rules: export HATCH_METADATA_CLASSIFIERS_NO_VERIFY=1 (Python 3.15
+    classifier is unknown to trixie's trove-classifiers).
+ -- Vítězslav Dvořák <info@vitexsoftware.cz>  Sat, 28 Nov 2026 17:16:39 +0100
+
 httpx2 (2.9.1-1~vitex2) unstable; urgency=medium
 
   * Relax python3-httpcore2 dep to >= 2.9.1 (was exact = 2.9.1, which

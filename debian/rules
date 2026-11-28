@@ -1,12 +1,15 @@
 #! /usr/bin/make -f
 
 export PYBUILD_NAME=httpx2
+# Upstream lists 'Programming Language :: Python :: 3.15', unknown to the
+# trove-classifiers in trixie; hatchling would refuse to build the wheel.
+export HATCH_METADATA_CLASSIFIERS_NO_VERIFY=1
 
 %:
 	dh $@ --with python3 --buildsystem=pybuild
 
-# The httpx2 2.9.1 sdist published to PyPI does not ship a tests/
+# The httpx2 2.10.0 sdist published to PyPI does not ship a tests/
 # directory at all -- there is nothing to run, not a maintainer choice
 # to skip.
 override_dh_auto_test:
-	@echo "No tests/ directory in the httpx2 2.9.1 sdist -- nothing to run"
+	@echo "No tests/ directory in the httpx2 2.10.0 sdist -- nothing to run"
